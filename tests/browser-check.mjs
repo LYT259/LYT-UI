@@ -1,7 +1,7 @@
 // Run in the mounted browser: await (await import('./checks/browser-check.mjs')).run()
 // DOM-driven integration checks, not a replacement for trusted keyboard/device tests.
 export async function run({widths=[1280,390,320],locales=['en','zh-Hans','en-XA','ar'],stopOnFailure=true}={}) {
- const results=[],layout=[];
+ const results=[],layout=[],labels=[];
  const settle=()=>new Promise(resolve=>setTimeout(resolve,50));
  const check=(name,condition,detail)=>{results.push({name,pass:!!condition,...(detail?{detail}:{})});if(!condition&&stopOnFailure)throw new Error(name+': '+JSON.stringify(detail));};
  const frame=document.createElement('iframe');frame.title='Responsive verification frame';frame.style.cssText='position:fixed;inset:0;width:390px;height:844px;z-index:99999;border:0;background:white';
@@ -42,6 +42,14 @@ export async function run({widths=[1280,390,320],locales=['en','zh-Hans','en-XA'
   $('#tab-workspace').click();change($('#workspace-name'),' ');$('#workspace-form').requestSubmit();check('invalid name keeps input and focuses field',$('#workspace-name').value===' '&&d.activeElement.id==='workspace-name'&&$('#workspace-name').getAttribute('aria-invalid')==='true');
   change($('#workspace-name'),'Verified workspace');$('#workspace-form').requestSubmit();check('valid save updates preview',$('#preview-name').textContent==='Verified workspace');
   $('#tab-controls').click();$('#create-note').click();$('#view-select').value='grid';$('#view-select').dispatchEvent(new w.Event('change',{bubbles:true}));await selectLocale('zh-Hans');$('#tab-controls').click();check('locale retains created note and view selection',$('#notes-list').children.length===1&&$('#view-select').value==='grid');
+  $('#tab-workspace').click();change($('#workspace-name'),'Draft 456 · 搜索草稿');$('#tab-controls').click();
+  const search=async query=>{change($('#settings-search'),query);return [...d.querySelectorAll('#search-results li button')];},groupOf=b=>b.dataset.group??['appearance','language','workspace','controls','about'].find(g=>$(`#tab-${g} [data-i18n]`).textContent===b.textContent)??null,versionLabel=$('#panel-about [data-i18n=designVersion]').textContent,sageLabel=$('#panel-appearance [data-i18n=sage]').textContent;
+  let hits=await search(versionLabel);check('searching the displayed About field from another panel offers About',hits.length===1&&groupOf(hits[0])==='about',{label:versionLabel,groups:hits.map(groupOf)});
+  hits[0]?.click();const aboutField=$('#panel-about [data-i18n=designVersion]').getBoundingClientRect();check('About result opens the group and reveals the field',!$('#panel-about').hidden&&$('#tab-about').getAttribute('aria-selected')==='true'&&$('#panel-about details').open&&$('#settings-search').value===''&&d.activeElement.id==='panel-about'&&aboutField.top>=-1&&aboutField.bottom<=w.innerHeight+1,{open:$('#panel-about details').open,active:d.activeElement.id||d.activeElement.tagName,top:Math.round(aboutField.top),bottom:Math.round(aboutField.bottom),height:w.innerHeight});
+  check('settings search keeps the unsaved draft',$('#workspace-name').value==='Draft 456 · 搜索草稿'&&$('#preview-name').textContent==='Verified workspace');
+  hits=await search(sageLabel);check('searching the displayed preset option from another panel offers Appearance',hits.length===1&&groupOf(hits[0])==='appearance',{label:sageLabel,groups:hits.map(groupOf)});
+  hits[0]?.click();check('Appearance result opens the group without selecting the preset or touching the draft',!$('#panel-appearance').hidden&&d.documentElement.dataset.preset==='lyt'&&$('#workspace-name').value==='Draft 456 · 搜索草稿'&&$('#settings-search').value==='',{preset:d.documentElement.dataset.preset,active:d.activeElement.id||d.activeElement.tagName});
+  $('#tab-controls').click();
   $('#retry-sample').click();check('retry exposes busy state',$('#sample-status').getAttribute('aria-busy')==='true');await new Promise(r=>setTimeout(r,800));check('retry completes locally',$('#error-example').hidden&&$('#sample-status').getAttribute('aria-busy')==='false');
   $('#tab-appearance').click();$('[name=mode][value=dark]').click();$('[name=preset][value=sage]').click();
   await loaded();d=frame.contentDocument;w=frame.contentWindow;
@@ -50,6 +58,8 @@ export async function run({widths=[1280,390,320],locales=['en','zh-Hans','en-XA'
    frame.style.width=width+'px';await new Promise(r=>setTimeout(r,80));
    for(const locale of locales){
     await selectLocale(locale);
+    for(const group of ['appearance','language','workspace','controls','about'])for(const e of $(`#panel-${group}`).querySelectorAll('label,legend,dt,summary,option,h3[data-i18n]')){const text=e.textContent.trim();if(!text)continue;change($('#settings-search'),text);labels.push({locale,group,text,groups:[...d.querySelectorAll('#search-results li button')].map(groupOf)});}
+    change($('#settings-search'),'');
     for(const mode of ['light','dark']){
      $('#tab-appearance').click();$(`[name=mode][value=${mode}]`).click();
      for(const preset of ['lyt','sage']){
@@ -66,6 +76,7 @@ export async function run({widths=[1280,390,320],locales=['en','zh-Hans','en-XA'
    }
   }
   check('requested panel layouts fit viewport',layout.length===widths.length*locales.length*20&&layout.every(r=>r.pass));
+  const missed=labels.filter(r=>!r.groups.includes(r.group));check('every displayed setting label and option finds its own group',!missed.length,{labels:labels.length,missed:missed.length,rows:missed.slice(0,12)});
   frame.style.width='390px';d.documentElement.style.fontSize='200%';await selectLocale('en-XA');$('#tab-controls').click();check('200% text resize at 390 px has no document overflow',d.documentElement.scrollWidth<=w.innerWidth+1,{width:w.innerWidth,scrollWidth:d.documentElement.scrollWidth,outside:[...d.querySelectorAll('main *')].filter(e=>e.getClientRects().length&&e.getBoundingClientRect().right>w.innerWidth+1).map(e=>e.id||e.tagName)});d.documentElement.style.fontSize='';
   const failed=results.filter(r=>!r.pass);
   return {timestamp:new Date().toISOString(),browser:navigator.userAgent,method:'DOM-driven checks in actual same-origin browser iframe; no native-device or trusted-keyboard claim',checks:results,layouts:layout,...(failed.length?{error:'Failed checks: '+failed.map(r=>r.name).join('; ')}:{})};

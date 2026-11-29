@@ -27,3 +27,4 @@ export const languages=[
 ];
 const normalize=s=>s.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().trim();
 export function searchLanguages(query) {const q=normalize(query);return languages.filter(l=>normalize(`${l.name} ${l.code} ${l.aliases}`).includes(q));}
+export function findSettings(entries,query) {const q=normalize(query);return q?entries.filter(([,text])=>normalize(text).includes(q)):[];}
