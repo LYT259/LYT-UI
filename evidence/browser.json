@@ -1,7 +1,7 @@
 {
   "batches": [
     {
-      "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36",
+      "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
       "checks": [
         {
           "name": "reference initializes in separate browsing context",
@@ -44,6 +44,21 @@
           "pass": true
         },
         {
+          "detail": [],
+          "name": "preset swatches follow tokens in the current mode, selected or not",
+          "pass": true
+        },
+        {
+          "detail": [],
+          "name": "primary action follows the selected preset in the current mode",
+          "pass": true
+        },
+        {
+          "detail": [],
+          "name": "rendered status and data colors ignore the preset",
+          "pass": true
+        },
+        {
           "name": "invalid name keeps input and focuses field",
           "pass": true
         },
@@ -56,11 +71,81 @@
           "pass": true
         },
         {
+          "detail": {
+            "groups": [
+              "about"
+            ],
+            "label": "LYT UI／skill 版本"
+          },
+          "name": "searching the displayed About field from another panel offers About",
+          "pass": true
+        },
+        {
+          "detail": {
+            "active": "panel-about",
+            "bottom": 844,
+            "height": 844,
+            "open": true,
+            "top": 819
+          },
+          "name": "About result opens the group and reveals the field",
+          "pass": true
+        },
+        {
+          "name": "settings search keeps the unsaved draft",
+          "pass": true
+        },
+        {
+          "detail": {
+            "groups": [
+              "appearance"
+            ],
+            "label": "柔和鼠尾草绿"
+          },
+          "name": "searching the displayed preset option from another panel offers Appearance",
+          "pass": true
+        },
+        {
+          "detail": {
+            "active": "panel-appearance",
+            "preset": "lyt"
+          },
+          "name": "Appearance result opens the group without selecting the preset or touching the draft",
+          "pass": true
+        },
+        {
           "name": "retry exposes busy state",
           "pass": true
         },
         {
           "name": "retry completes locally",
+          "pass": true
+        },
+        {
+          "detail": {
+            "active": "load-sample",
+            "inView": true,
+            "load": true
+          },
+          "name": "retry returns focus to a visible, enabled control",
+          "pass": true
+        },
+        {
+          "detail": {
+            "active": "view-select",
+            "idle": true
+          },
+          "name": "focus moved elsewhere during a pending load is kept",
+          "pass": true
+        },
+        {
+          "detail": {
+            "active": "load-sample",
+            "idle": true,
+            "inView": true,
+            "load": true
+          },
+          "name": "refresh returns focus to a visible, enabled control",
           "pass": true
         },
         {
@@ -233,6 +318,15 @@
         },
         {
           "detail": {
+            "labels": 108,
+            "missed": 0,
+            "rows": []
+          },
+          "name": "every displayed setting label and option finds its own group",
+          "pass": true
+        },
+        {
+          "detail": {
             "outside": [],
             "scrollWidth": 390,
             "width": 390
@@ -884,10 +978,10 @@
         }
       ],
       "method": "DOM-driven checks in actual same-origin browser iframe; no native-device or trusted-keyboard claim",
-      "timestamp": "2026-11-18T13:22:53.239Z"
+      "timestamp": "2026-11-29T10:15:31.958Z"
     },
     {
-      "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36",
+      "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
       "checks": [
         {
           "name": "reference initializes in separate browsing context",
@@ -930,6 +1024,21 @@
           "pass": true
         },
         {
+          "detail": [],
+          "name": "preset swatches follow tokens in the current mode, selected or not",
+          "pass": true
+        },
+        {
+          "detail": [],
+          "name": "primary action follows the selected preset in the current mode",
+          "pass": true
+        },
+        {
+          "detail": [],
+          "name": "rendered status and data colors ignore the preset",
+          "pass": true
+        },
+        {
           "name": "invalid name keeps input and focuses field",
           "pass": true
         },
@@ -942,11 +1051,81 @@
           "pass": true
         },
         {
+          "detail": {
+            "groups": [
+              "about"
+            ],
+            "label": "LYT UI／skill 版本"
+          },
+          "name": "searching the displayed About field from another panel offers About",
+          "pass": true
+        },
+        {
+          "detail": {
+            "active": "panel-about",
+            "bottom": 844,
+            "height": 844,
+            "open": true,
+            "top": 819
+          },
+          "name": "About result opens the group and reveals the field",
+          "pass": true
+        },
+        {
+          "name": "settings search keeps the unsaved draft",
+          "pass": true
+        },
+        {
+          "detail": {
+            "groups": [
+              "appearance"
+            ],
+            "label": "柔和鼠尾草绿"
+          },
+          "name": "searching the displayed preset option from another panel offers Appearance",
+          "pass": true
+        },
+        {
+          "detail": {
+            "active": "panel-appearance",
+            "preset": "lyt"
+          },
+          "name": "Appearance result opens the group without selecting the preset or touching the draft",
+          "pass": true
+        },
+        {
           "name": "retry exposes busy state",
           "pass": true
         },
         {
           "name": "retry completes locally",
+          "pass": true
+        },
+        {
+          "detail": {
+            "active": "load-sample",
+            "inView": true,
+            "load": true
+          },
+          "name": "retry returns focus to a visible, enabled control",
+          "pass": true
+        },
+        {
+          "detail": {
+            "active": "view-select",
+            "idle": true
+          },
+          "name": "focus moved elsewhere during a pending load is kept",
+          "pass": true
+        },
+        {
+          "detail": {
+            "active": "load-sample",
+            "idle": true,
+            "inView": true,
+            "load": true
+          },
+          "name": "refresh returns focus to a visible, enabled control",
           "pass": true
         },
         {
@@ -1119,6 +1298,15 @@
         },
         {
           "detail": {
+            "labels": 108,
+            "missed": 0,
+            "rows": []
+          },
+          "name": "every displayed setting label and option finds its own group",
+          "pass": true
+        },
+        {
+          "detail": {
             "outside": [],
             "scrollWidth": 390,
             "width": 390
@@ -1770,10 +1958,10 @@
         }
       ],
       "method": "DOM-driven checks in actual same-origin browser iframe; no native-device or trusted-keyboard claim",
-      "timestamp": "2026-11-18T13:22:55.713Z"
+      "timestamp": "2026-11-29T10:15:36.007Z"
     },
     {
-      "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36",
+      "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
       "checks": [
         {
           "name": "reference initializes in separate browsing context",
@@ -1816,6 +2004,21 @@
           "pass": true
         },
         {
+          "detail": [],
+          "name": "preset swatches follow tokens in the current mode, selected or not",
+          "pass": true
+        },
+        {
+          "detail": [],
+          "name": "primary action follows the selected preset in the current mode",
+          "pass": true
+        },
+        {
+          "detail": [],
+          "name": "rendered status and data colors ignore the preset",
+          "pass": true
+        },
+        {
           "name": "invalid name keeps input and focuses field",
           "pass": true
         },
@@ -1828,11 +2031,81 @@
           "pass": true
         },
         {
+          "detail": {
+            "groups": [
+              "about"
+            ],
+            "label": "LYT UI／skill 版本"
+          },
+          "name": "searching the displayed About field from another panel offers About",
+          "pass": true
+        },
+        {
+          "detail": {
+            "active": "panel-about",
+            "bottom": 844,
+            "height": 844,
+            "open": true,
+            "top": 819
+          },
+          "name": "About result opens the group and reveals the field",
+          "pass": true
+        },
+        {
+          "name": "settings search keeps the unsaved draft",
+          "pass": true
+        },
+        {
+          "detail": {
+            "groups": [
+              "appearance"
+            ],
+            "label": "柔和鼠尾草绿"
+          },
+          "name": "searching the displayed preset option from another panel offers Appearance",
+          "pass": true
+        },
+        {
+          "detail": {
+            "active": "panel-appearance",
+            "preset": "lyt"
+          },
+          "name": "Appearance result opens the group without selecting the preset or touching the draft",
+          "pass": true
+        },
+        {
           "name": "retry exposes busy state",
           "pass": true
         },
         {
           "name": "retry completes locally",
+          "pass": true
+        },
+        {
+          "detail": {
+            "active": "load-sample",
+            "inView": true,
+            "load": true
+          },
+          "name": "retry returns focus to a visible, enabled control",
+          "pass": true
+        },
+        {
+          "detail": {
+            "active": "view-select",
+            "idle": true
+          },
+          "name": "focus moved elsewhere during a pending load is kept",
+          "pass": true
+        },
+        {
+          "detail": {
+            "active": "load-sample",
+            "idle": true,
+            "inView": true,
+            "load": true
+          },
+          "name": "refresh returns focus to a visible, enabled control",
           "pass": true
         },
         {
@@ -2005,6 +2278,15 @@
         },
         {
           "detail": {
+            "labels": 108,
+            "missed": 0,
+            "rows": []
+          },
+          "name": "every displayed setting label and option finds its own group",
+          "pass": true
+        },
+        {
+          "detail": {
             "outside": [],
             "scrollWidth": 390,
             "width": 390
@@ -2656,7 +2938,7 @@
         }
       ],
       "method": "DOM-driven checks in actual same-origin browser iframe; no native-device or trusted-keyboard claim",
-      "timestamp": "2026-11-18T13:22:58.201Z"
+      "timestamp": "2026-11-29T10:15:40.083Z"
     }
   ]
 }

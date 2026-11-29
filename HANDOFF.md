@@ -45,6 +45,8 @@ await (await import('./checks/browser-check.mjs')).run({widths:[320]})
 
 每次返回真实检查结果；出现 `error` 或任一 `pass:false` 就不能算通过。该脚本通过 DOM 驱动交互，不替代真实键盘操作。
 
+v0.1.0 验收修复后，该脚本每个宽度批次为 46 项检查（原 34 项），并新增 `stopOnFailure:false` 选项，用于对着旧构建一次收集全部失败项；默认遇失败即停的行为不变。只改 `tokens.json` 的 fork 复跑方法、三个问题的修复前后结果与截图见 [fixes-v0.1.0.md](evidence/fixes-v0.1.0.md)。
+
 独立目录试用：
 
 ```sh
@@ -71,13 +73,14 @@ npm run trial
 
 | 验证 | 结果与证据 |
 | --- | --- |
-| 自动测试 | 16 项通过；主题／语义色隔离、对比度、存储异常、系统模式、语言回退、搜索、翻译键与复数；见 `tests/` |
+| 自动测试 | 20 项通过；主题／语义色隔离、对比度、存储异常、系统模式、语言回退、搜索、翻译键与复数，以及验收修复新增的色块守卫与设置搜索匹配；见 `tests/` |
 | 对比度报告 | 44 组展示配色通过，测试覆盖更多状态；见 [contrast.json](evidence/contrast.json) |
 | 包装核对 | 相对引用、资源可携带性、许可证一致性、私有路径／常见凭证模式与无正式 README；`npm run verify` 可重跑，模式扫描不等于完整泄密审计 |
 | skill 格式 | skill-creator 的结构验证通过；该外部验证器不属于本项目运行依赖 |
-| Stillroom 浏览器矩阵 | 3 宽度 × 4 语言场景 × 2 深浅主题 × 2 预设 × 5 面板，共 240 组布局；附带共 102 项检查均通过；见 [browser.json](evidence/browser.json) |
+| Stillroom 浏览器矩阵 | 3 宽度 × 4 语言场景 × 2 深浅主题 × 2 预设 × 5 面板，共 240 组布局；附带共 138 项检查均通过（v0.1.0 交付时为 102 项，验收修复每个批次新增 12 项）；见 [browser.json](evidence/browser.json) |
 | 草稿与交互 | 主题／语言切换保留草稿、选择器焦点返回、IME 防误提交、重置、存储重载、模拟加载／错误恢复；见浏览器结果 |
-| 实际键盘路径 | 搜索中文、ArrowDown、Enter 选择，关闭后焦点回到入口且草稿保留；见 [keyboard.md](evidence/keyboard.md) |
+| 实际键盘路径 | 搜索中文、ArrowDown、Enter 选择，关闭后焦点回到入口且草稿保留；另有设置搜索 Tab／Enter 进入分组、重试成功后的焦点与后续 Tab、等待期间移走的焦点不被抢回；见 [keyboard.md](evidence/keyboard.md) |
+| v0.1.0 验收修复 | 主题色块、设置搜索、重试焦点三个问题的修复前后结果、fork 复跑与截图；见 [fixes-v0.1.0.md](evidence/fixes-v0.1.0.md) |
 | 文字放大 | 390 px 下长文本场景的 200% 根字体放大通过；不等于浏览器真实缩放或系统文字放大测试 |
 | Shelf 运行 | 独立临时目录实际运行，14 项检查通过；见 [trial.json](evidence/trial.json) 与 [trial.md](evidence/trial.md) |
 | 截图 | [桌面深色中文](evidence/desktop-dark-zh.png)、[窄屏 RTL 语言选择](evidence/mobile-web-rtl.png) |
