@@ -1,4 +1,4 @@
-import {applyTheme} from './skill/assets/web/theme.mjs';
+import {applyTheme,resolveTokens} from './skill/assets/web/theme.mjs';
 import {defaults,readPrefs,writePrefs,resolveLocale,languages,searchLanguages} from './state.mjs';
 import {translate,itemCount} from './i18n.mjs';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -14,7 +14,7 @@ const languageDialog=$('#language-dialog'),languageSearch=$('#language-search');
 let matches=languages,active=-1;
 function status(message){$('#app-status').textContent=message;}
 function persist(){const ok=writePrefs(storage,key,prefs);$('#storage-warning').hidden=ok;return ok;}
-function appearance(){applyTheme(tokens,{...prefs,systemDark:mq.matches});$$('[name=mode]').forEach(e=>e.checked=e.value===prefs.mode);$$('[name=preset]').forEach(e=>e.checked=e.value===prefs.preset);}
+function appearance(){applyTheme(tokens,{...prefs,systemDark:mq.matches});$$('[name=mode]').forEach(e=>e.checked=e.value===prefs.mode);$$('[name=preset]').forEach(e=>{e.checked=e.value===prefs.preset;e.parentElement.querySelector('.swatch')?.style.setProperty('--swatch',resolveTokens(tokens,document.documentElement.dataset.theme,e.value).accent);});}
 function dirty(){const changed=nameInput.value!==savedName;$('#dirty-status').textContent=t(changed?'formChanged':'formClean');return changed;}
 function localize(){
  locale=resolveLocale(prefs.locale,navigator.languages);

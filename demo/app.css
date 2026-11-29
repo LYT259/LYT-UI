@@ -31,7 +31,7 @@ hr { border:0; border-block-start:1px solid var(--divider); inline-size:100%; ma
 .preset-options {display:flex; flex-wrap:wrap; gap:var(--space-3); margin-block-end:var(--space-3)}
 .preset {border:1px solid var(--control-border); border-radius:var(--radius-control); padding:.5rem .75rem; cursor:pointer}
 .preset:has(:checked) {background:var(--selected);outline:1px solid var(--accent-text)}
-.swatch {inline-size:1rem;block-size:1rem;border-radius:50%;border:1px solid var(--control-border)}.blue-swatch {background:#205bc5}.sage-swatch {background:#286348}
+.swatch {inline-size:1rem;block-size:1rem;border-radius:50%;border:1px solid var(--control-border);background:var(--swatch)}
 .preview-card {padding:var(--space-8)}.preview-title {font-size:1.5rem;margin:0 0 .5rem}.preview-card .row>div {flex:1;min-inline-size:0}
 .data-list {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;list-style:none;padding:0;margin-block:var(--space-6)}
 .data-list li {display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;background:var(--raised);padding:1rem;border-radius:var(--radius-control);font-size:.875rem}
